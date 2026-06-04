@@ -24,7 +24,7 @@
                         data-accordion="false">
                         <li class="nav-header">MASTER DATA</li>
                         <li class="nav-item">
-                            <a href="/dashboard" class="nav-link {{ Request::is('dashboard') ? 'active' : '' }}">
+                            <a href="/dashboard" class="nav-link {{ Request::is('dashboard*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-tachometer-alt"></i>
                                 <p>
                                     Dashboard
@@ -32,7 +32,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="/masyarakat" class="nav-link {{ Request::is('masyarakat') ? 'active' : '' }}">
+                            <a href="/masyarakat" class="nav-link {{ Request::is('masyarakat*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-users"></i>
                                 <p>
                                     Masyarakat
@@ -40,7 +40,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="/pegawai" class="nav-link {{ Request::is('pegawai') ? 'active' : '' }}">
+                            <a href="/pegawai" class="nav-link {{ Request::is('pegawai*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-user"></i>
                                 <p>
                                     Pegawai
@@ -48,7 +48,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="/kategori" class="nav-link {{ Request::is('kategori') ? 'active' : '' }}">
+                            <a href="/kategori" class="nav-link {{ Request::is('kategori*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-book"></i>
                                 <p>
                                     Kategori Pengaduan
@@ -57,7 +57,7 @@
                         </li>
                         <li class="nav-header">LAPORAN</li>
                         <li class="nav-item">
-                            <a href="/laporanmasuk" class="nav-link {{ Request::is('laporan') ? 'active' : '' }}">
+                            <a href="/laporanmasuk" class="nav-link {{ Request::is('laporan*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-envelope"></i>
                                 <p>
                                     Laporan Masuk
@@ -66,7 +66,7 @@
                         </li>
                         <li class="nav-header">Report</li>
                         <li class="nav-item">
-                            <a href="/generatereport" class="nav-link {{ Request::is('generatereport') ? 'active' : '' }}">
+                            <a href="/generatereport" class="nav-link {{ Request::is('generatereport*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-print"></i>
                                 <p>
                                     Generate Report
@@ -75,7 +75,7 @@
                         </li>
                         <li class="nav-header">Account</li>
                         <li class="nav-item">
-                            <a href="/profile" class="nav-link {{ Request::is('profile') ? 'active' : '' }}">
+                            <a href="/profile" class="nav-link {{ Request::is('profile*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-user"></i>
                                 <p>
                                     Profile

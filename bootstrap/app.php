@@ -11,7 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // $middleware->validateCsrTokens(execpt: [
+        //     'stripe/webhook',//Ganti dengan URL yang ingin dikecualikan
+        // ])
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

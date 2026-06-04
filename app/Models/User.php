@@ -19,14 +19,14 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'nik',
         'name',
+        'jeniskelamin',
+        'nomertelepon',
+        'alamat',
         'email',
         'password',
-        'nik',
-        'jeniskelamin',
-        'alamat',
-        'notelepon',
-        'role',
+        'role'
     ];
 
     /**
@@ -61,4 +61,5 @@ class User extends Authenticatable
     {
         return $this->hasMany('tanggapan', 'users_id', 'id');
     }
+    
 }

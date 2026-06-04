@@ -27,12 +27,16 @@ Route::get('/laporanmasuk/detail/{id}', [LaporanMasukController::class, 'detail'
 Route::get('/generatereport', [GenerateReportController::class, 'index']);
 Route::get('/generatereport/periode', [GenerateReportController::class, 'periode']);
 Route::get('/generatereport/rekap', [GenerateReportController::class, 'rekap']);
+Route::get('/generatereport/periode/cetak', [GenerateReportController::class, 'cetakPeriode']);
+Route::get('/generatereport/rekap/cetak', [GenerateReportController::class, 'cetakRekap']);
 Route::get('/profile', [ProfileController::class, 'index']);
 Route::get('/profile/edit', [ProfileController::class, 'edit']);
 Route::get('/loginadmin', [LoginAdminController::class, 'index']);
 
 Route::resource('/pengaduanku', UserPengaduankuController::class);
 Route::get('/profileuser', [UserProfileController::class, 'index']);
+Route::put('/profile/update', [ProfileController::class, 'update']);
 
 //Authentication
 Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan', [LaporanMasukController::class, 'getDataLaporan']);  

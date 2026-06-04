@@ -11,18 +11,28 @@
                                 </a>
                             </div>
                             <!-- /.card-header -->
+                            <form action="/pegawai" method="POST">
+                                @csrf
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-md-6 col-sm-12">
                                         <div class="form form-group">
                                             <label for="textNik">NIK</label>
                                             <input type="text" name="textNik" id="textNik" class="form form-control"
-                                                placeholder="Contoh : 320717XXXXXXX">
+                                                placeholder="Contoh : 320717XXXXXXX" value="{{ old('textNik') }}">
+                                                <error class="text-danger">
+                                                    @error('textNik')
+                                                    {{ $message }}
+                                                    @enderror
                                         </div>
                                         <div class="form form-group">
                                             <label for="textNama">Nama</label>
                                             <input type="text" name="textNama" id="textNama" class="form form-control"
-                                                placeholder="Nama Lengkap">
+                                                placeholder="Nama Lengkap" value="{{ old('textNama') }}">
+                                                <error class="text-danger">
+                                                    @error('textNama')
+                                                    {{ $message }}
+                                                    @enderror
                                         </div>
                                         <div class="form form-group">
                                             <label for="selectJenisKelamin">Jenis Kelamin</label>
@@ -35,24 +45,43 @@
                                         </div>
                                         <div class="form form-group">
                                             <label for="textNoTelepon">No Telepon</label>
-                                            <input type="text" class="form form-control" id="textNoTelepon" placeholder="Contoh : +6282222777">
+                                            <input type="text" class="form form-control" name="textNoTelepon" id="textNoTelepon" placeholder="Contoh : +6282222777"
+                                            value="{{ old('textNoTelepon') }}">
+                                                <error class="text-danger">
+                                                    @error('textNoTelepon')
+                                                    {{ $message }}
+                                                    @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-6 col-sm-12">
                                         <div class="form form-group">
                                             <label for="textAlamat">Alamat</label>
                                             <textarea name="textAlamat" id="textAlamat" cols="30" rows="1"
-                                                class="form form-control" placeholder="Alamat Lengkap"></textarea>
+                                                class="form form-control" placeholder="Alamat Lengkap" value="{{ old('textAlamat') }}"></textarea>
+                                                <error class="text-danger">
+                                                    @error('textAlamat')
+                                                    {{ $message }}
+                                                    @enderror
+                                                    
+
                                         </div>
                                         <div class="form form-group">
                                             <label for="textEmail">Email</label>
                                             <input type="email" name="textEmail" class="form form-control"
-                                                id="textEmail" placeholder="contoh : apm@gmail.com">
+                                                id="textEmail" placeholder="contoh : apm@gmail.com" value="{{ old('textEmail') }}">
+                                                <error class="text-danger">
+                                                    @error('textEmail')
+                                                    {{ $message }}
+                                                    @enderror
                                         </div>
                                         <div class="form form-group">
                                             <label for="textPassword">Password</label>
                                             <input type="password" name="textPassword" class="form form-control"
-                                                id="textPassword">
+                                                id="textPassword" value="{{ old('textPassword') }}">
+                                                <error class="text-danger">
+                                                    @error('textPassword')
+                                                    {{ $message }}
+                                                    @enderror
                                         </div>
                                         <div class="form form-group">
                                             <label for="selectJabatan">Jabatan</label>
@@ -64,7 +93,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12 col-sm-12">
-                                        <a href="pegawai.html" class="btn btn-success btn-md float-right"><li class="fa fa-save"></li> Simpan</a href="/masyarakat.html">
+                                        <button type="submit" class="btn btn-success btn-md float-right"><li class="fa fa-save"></li> Simpan</button>
                                     </div>
                                 </div>
                             </div>

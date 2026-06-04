@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\KategoriPengaduan; // Import Model yang benar sesuai namamu
 
 class KategoriPengaduanController extends Controller
 {
@@ -15,7 +16,8 @@ class KategoriPengaduanController extends Controller
             'title' => 'APM | Kategori Pengaduan',
             'header' => 'Kategori Pengaduan',
             'BreadCrumbs1' => 'Kategori Pengaduan',
-            'BreadCrumbs2' => 'Index'
+            'BreadCrumbs2' => 'Index',
+            'dataKategori' => KategoriPengaduan::all() // Mengambil semua data kategori dari database
         ]);
     }
 
@@ -37,7 +39,20 @@ class KategoriPengaduanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // 1. Validasi
+        $request->validate([
+            'textNamaKategori' => 'required',
+            'textDeskripsi' => 'required',
+        ]);
+
+        // 2. Simpan ke Database
+        KategoriPengaduan::create([
+            'nama_kategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi
+        ]);
+
+        // 3. Pindah ke halaman index
+        return redirect('/kategori');
     }
 
     /**
@@ -57,7 +72,8 @@ class KategoriPengaduanController extends Controller
             'title' => 'APM | Kategori Pengaduan',
             'header' => 'Kategori Pengaduan',
             'BreadCrumbs1' => 'Kategori Pengaduan',
-            'BreadCrumbs2' => 'Edit'
+            'BreadCrumbs2' => 'Edit',
+            'dataKategori' => KategoriPengaduan::where('id', $id)->first() // Mengambil 1 data spesifik untuk diedit
         ]);
     }
 
@@ -66,7 +82,20 @@ class KategoriPengaduanController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        // 1. Validasi
+        $request->validate([
+            'textNamaKategori' => 'required',
+            'textDeskripsi' => 'required',
+        ]);
+
+        // 2. Update ke Database
+        KategoriPengaduan::where('id', $id)->update([
+            'nama_kategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi
+        ]);
+
+        // 3. Pindah ke halaman index
+        return redirect('/kategori');
     }
 
     /**

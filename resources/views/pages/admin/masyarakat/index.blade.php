@@ -11,7 +11,7 @@
                             <!-- /.card-header -->
                             <div class="card-body">
                                 
-                                <table id="example1" class="table table-bordered table-striped">
+                                <table id="example5" class="table table-bordered table-striped">
                                     <thead>
                                         <tr>
                                             <th>#</th>
@@ -22,36 +22,18 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        @foreach ($dataMasyarakat as $masyarakat)
                                         <tr>
-                                            <td>1</td>
-                                            <td>3207172222000000</td>
-                                            <td>Lukman</td>
-                                            <td>Bandung</td>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $masyarakat->nik }}</td>
+                                            <td>{{ $masyarakat->name }}</td>
+                                            <td>{{ $masyarakat->alamat }}</td>
                                             <td>
-                                                <a href="/masyarakat/1/edit" class="btn btn-warning btn-xs" title="Edit Masyarakat"><li class="fa fa-edit"></li></a>
+                                                <a href="/masyarakat/{{$masyarakat->id}}/edit" class="btn btn-warning btn-xs" title="Edit Masyarakat"><li class="fa fa-edit"></li></a>
                                                 <a href="" class="btn btn-primary btn-xs" title="Detail Masyarakat"><li class="fa fa-list"></li></a>
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>3207172222000000</td>
-                                            <td>Fery</td>
-                                            <td>Bandung</td>
-                                            <td>
-                                                <a href="/masyarakat-add.html" class="btn btn-warning btn-xs" title="Edit Masyarakat"><li class="fa fa-edit"></li></a>
-                                                <a href="" class="btn btn-primary btn-xs" title="Detail Masyarakat"><li class="fa fa-list"></li></a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>3</td>
-                                            <td>3207172222000000</td>
-                                            <td>Samsu</td>
-                                            <td>Bandung</td>
-                                            <td>
-                                                <a href="/masyarakat-add.html" class="btn btn-warning btn-xs" title="Edit Masyarakat"><li class="fa fa-edit"></li></a>
-                                                <a href="" class="btn btn-primary btn-xs" title="Detail Masyarakat"><li class="fa fa-list"></li></a>
-                                            </td>
-                                        </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
