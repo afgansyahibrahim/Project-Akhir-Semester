@@ -17,9 +17,6 @@ class GenerateReportController extends Controller
         ]);
     }
 
-    // --- BAGIAN PERIODE ---
-    
-    // 1. Menampilkan halaman web HTML
     public function periode(Request $request)
     {
         return view('pages.admin.generatereport.generateperiode', [
@@ -32,7 +29,6 @@ class GenerateReportController extends Controller
         ]);
     }
 
-    // 2. Fungsi khusus cetak PDF Periode
     public function cetakPeriode(Request $request)
     {
         $pdf = Pdf::loadView('pages.admin.generatereport.pdf_periode', [
@@ -43,10 +39,6 @@ class GenerateReportController extends Controller
         return $pdf->stream('Laporan-Periode.pdf');
     }
 
-
-    // --- BAGIAN REKAP ---
-
-    // 1. Menampilkan halaman web HTML
     public function rekap(Request $request)
     {
         return view('pages.admin.generatereport.generaterekap', [
@@ -59,7 +51,6 @@ class GenerateReportController extends Controller
         ]);
     }
 
-    // 2. Fungsi khusus cetak PDF Rekap
     public function cetakRekap(Request $request)
     {
         $pdf = Pdf::loadView('pages.admin.generatereport.pdf_rekap', [

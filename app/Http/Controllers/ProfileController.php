@@ -9,10 +9,6 @@ use App\Models\User;
 
 class ProfileController extends Controller
 {
-    /**
-     * Fungsi Akal-akalan (Bypass Login untuk Testing)
-     * Jika belum login, otomatis pakai data user PERTAMA di database
-     */
     private function getActiveUser()
     {
         // 1. Jika ke depannya kamu sudah buat fitur login, dia akan pakai ini
@@ -25,7 +21,6 @@ class ProfileController extends Controller
 
         // 3. Jaga-jaga kalau tabel users kamu ternyata masih kosong melompong
         if (!$user) {
-            // Kita buatkan 1 akun asli otomatis di database
             $user = User::create([
                 'name' => 'Afgan',
                 'email' => 'admin@gmail.com',
@@ -64,7 +59,6 @@ class ProfileController extends Controller
         // Ambil user yang sedang diedit (asli dari database)
         $user = $this->getActiveUser();
 
-        // 1. Validasi Data
         $request->validate([
             'textNik' => 'required',
             'textNama' => 'required',
@@ -74,7 +68,6 @@ class ProfileController extends Controller
             'textEmail' => 'required|email'
         ]);
 
-        // 2. Simpan Data ke Database Beneran!
         User::where('id', $user->id)->update([
             'nik' => $request->textNik,
             'name' => $request->textNama,
@@ -84,7 +77,6 @@ class ProfileController extends Controller
             'email' => $request->textEmail
         ]);
 
-        // 3. Update Password (Hanya jika kotak password diisi)
         if ($request->filled('textPassword')) {
             $request->validate([
                 'textPassword' => 'required|min:6',

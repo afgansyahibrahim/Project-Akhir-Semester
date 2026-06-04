@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\KategoriPengaduan; // Import Model yang benar sesuai namamu
+use App\Models\KategoriPengaduan;
 
 class KategoriPengaduanController extends Controller
 {
@@ -39,19 +39,16 @@ class KategoriPengaduanController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validasi
         $request->validate([
             'textNamaKategori' => 'required',
             'textDeskripsi' => 'required',
         ]);
 
-        // 2. Simpan ke Database
         KategoriPengaduan::create([
             'nama_kategori' => $request->textNamaKategori,
             'deskripsi' => $request->textDeskripsi
         ]);
 
-        // 3. Pindah ke halaman index
         return redirect('/kategori');
     }
 
@@ -82,19 +79,16 @@ class KategoriPengaduanController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        // 1. Validasi
         $request->validate([
             'textNamaKategori' => 'required',
             'textDeskripsi' => 'required',
         ]);
 
-        // 2. Update ke Database
         KategoriPengaduan::where('id', $id)->update([
             'nama_kategori' => $request->textNamaKategori,
             'deskripsi' => $request->textDeskripsi
         ]);
 
-        // 3. Pindah ke halaman index
         return redirect('/kategori');
     }
 

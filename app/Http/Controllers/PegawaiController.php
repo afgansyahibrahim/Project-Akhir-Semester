@@ -94,7 +94,6 @@ class PegawaiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        // 1. Validasi TANPA mewajibkan password
         $request->validate([
             'textNik' => 'required',
             'textNama' => 'required',
@@ -104,7 +103,6 @@ class PegawaiController extends Controller
             'textEmail' => 'required',
         ]);
 
-        // 2. Siapkan data (password tidak dimasukkan dulu)
         $dataSimpanPegawai = [
             'nik' => $request->textNik,
             'name' => $request->textNama,
@@ -115,12 +113,12 @@ class PegawaiController extends Controller
             'role' => $request->selectJabatan
         ];
 
-        // 3. Jika kolom password diisi di form, baru update passwordnya
+        //Jika  kolom password diisi di form, baru update passwordnya
         if ($request->filled('textPassword')) {
             $dataSimpanPegawai['password'] = bcrypt($request->textPassword);
         }
 
-        // 4. Simpan perubahan
+        // Simpan perubahan
         User::where('id', $id)->update($dataSimpanPegawai);
         
         return redirect('/pegawai');

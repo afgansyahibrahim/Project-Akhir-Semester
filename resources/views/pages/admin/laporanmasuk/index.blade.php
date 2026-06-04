@@ -15,7 +15,7 @@
                             <select name="selectFilterStatus" id="selectFilterStatus" class="form form-control">
                                 <option value="">-- Filter Status --</option>
                                 <option value="New">New</option>
-                                <option value="Process">Process</option>
+                                <option value="Proses">Process</option>
                                 <option value="Selesai">Selesai</option>
                             </select>
                         </div>
@@ -62,7 +62,7 @@
 
 @section('js')
 <script type="text/javascript">
-    const table = $('#example5').DataTable({ // <-- Sudah ditambahkan tanda #
+    const table = $('#example5').DataTable({ 
         "pageLength"    : 10,
         "lengthMenu"    : [
             [10, 25, 50, 100], 
@@ -77,8 +77,10 @@
             url: "{{ url('/dataTableLaporan') }}",
             type: "POST",
             data: function (d) {
-                // <-- WAJIB: Kirim CSRF Token agar request POST tidak ditolak Laravel
                 d._token = "{{ csrf_token() }}";
+                // TAMBAHAN: Kirim data filter ke controller
+                d.status = $('#selectFilterStatus').val();
+                d.kategori = $('#selectFilterKategori').val();
             }
         },
         columnDefs: [
@@ -132,11 +134,15 @@
                 "targets": 6,
                 "class": "text-nowrap",
                 "render": function(data, type, row, meta){
-                    // <-- WAJIB: Menggunakan backtick (`) agar ${row.id} bisa terbaca
                     return `<a href="/laporanmasuk/detail/${row.id}" class="btn btn-primary btn-xs"><li class="fa fa-list"></li></a>`;
                 }
             }
         ]
+    });
+
+    // TAMBAHAN: Trigger reload tabel saat dropdown filter diubah
+    $('#selectFilterStatus, #selectFilterKategori').change(function() {
+        table.ajax.reload();
     });
 </script>
 @endsection

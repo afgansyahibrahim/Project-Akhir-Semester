@@ -35,39 +35,44 @@ class LaporanMasukController extends Controller
     }
 
     /**
-     * Mengambil Data untuk DataTables (AJAX)
+     * Mengambil Data untuk DataTables (AJAX) beserta Filternya
      */
     public function getDataLaporan(Request $request)
     {
+        // 1. Inisialisasi Urutan Kolom
         $orderBy = 'pengaduan.id';
         switch ($request->input('order.0.column')){
-            case 0:
-                $orderBy = 'pengaduan.tglpengaduan';
-                break;
-            case 1:
-                $orderBy = 'pengaduan.judul';
-                break;
-            case 2:
-                $orderBy = 'users.name';
-                break;
-            case 3:
-                $orderBy = 'kategoripengaduan.nama_kategori';
-                break;
-            case 4:
-                $orderBy = 'pengaduan.status';
-                break;
+            case 0: $orderBy = 'pengaduan.id'; break;
+            case 1: $orderBy = 'pengaduan.tglpengaduan'; break;
+            case 2: $orderBy = 'pengaduan.judul'; break;
+            case 3: $orderBy = 'users.name'; break;
+            case 4: $orderBy = 'kategoripengaduan.nama_kategori'; break;
+            case 5: $orderBy = 'pengaduan.status'; break;
         }
 
-        // Ambil Data Relasi
+        // 2. Query Dasar (Join Tabel)
         $data = DB::table('pengaduan')
                 ->leftJoin('users', 'pengaduan.masyarakat_id', '=', 'users.id')
                 ->leftJoin('kategoripengaduan', 'pengaduan.kategori_id', '=', 'kategoripengaduan.id')
                 ->select('pengaduan.*', 'users.name', 'kategoripengaduan.nama_kategori');
 
-        // Fungsi Filter Pencarian (Search)
-        if($request->input('search.value') != null){
+        // Hitung total seluruh data tanpa filter apapun
+        $recordsTotal = $data->count(); 
+
+        // 3. LOGIKA FILTER DROPDOWN STATUS
+        if ($request->has('status') && $request->status != '') {
+            $data->where('pengaduan.status', $request->status);
+        }
+
+        // 4. LOGIKA FILTER DROPDOWN KATEGORI
+        if ($request->has('kategori') && $request->kategori != '') {
+            $data->where('kategoripengaduan.nama_kategori', $request->kategori);
+        }
+
+        // 5. LOGIKA FILTER PENCARIAN (Search Box DataTables)
+        if ($request->input('search.value') != null) {
             $searchValue = strtolower($request->input('search.value'));
-            $data = $data->where(function($q) use($searchValue){
+            $data->where(function($q) use($searchValue) {
                 $q->whereRaw('LOWER(pengaduan.judul) like ?', ['%'. $searchValue .'%'])
                   ->orWhereRaw('LOWER(users.name) like ?', ['%'. $searchValue .'%'])
                   ->orWhereRaw('LOWER(kategoripengaduan.nama_kategori) like ?', ['%'. $searchValue .'%'])
@@ -75,19 +80,18 @@ class LaporanMasukController extends Controller
             });
         }
 
-        // Hitung jumlah record yang terfilter sebelum dipotong pagination
+        // Hitung jumlah data setelah filter diterapkan (untuk info "Showing 1 to 10 of X entries")
         $recordsFiltered = $data->count(); 
         
-        // Fitur Pagination (Next/Prev Page)
-        if($request->input('length') != -1) {
-            $data = $data->skip($request->input('start'))->take($request->input('length'));
+        // 6. Pagination (Batas Data per Halaman)
+        if ($request->input('length') != -1) {
+            $data->skip($request->input('start'))->take($request->input('length'));
         }
         
-        $data = $data->orderBy($orderBy, $request->input('order.0.dir'))->get();
-        
-        // Hitung jumlah seluruh data murni
-        $recordsTotal = DB::table('pengaduan')->count(); 
+        // 7. Eksekusi Pengambilan Data dengan Urutan
+        $data = $data->orderBy($orderBy, $request->input('order.0.dir', 'asc'))->get();
 
+        // 8. Kirim kembali dalam format JSON ke DataTables
         return response()->json([
             'draw' => intval($request->input('draw')),
             'recordsTotal' => $recordsTotal,
